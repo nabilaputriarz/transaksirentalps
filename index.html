@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PlayJoy Station</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Luckiest+Guy&family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <main class="app">
+
+    <section class="page active" id="loginPage">
+      <div class="login-box">
+        <div class="playjoy-logo">PlayJoy <span>Station</span></div>
+        <p class="desc">Login dulu sebelum masuk ke halaman rental.</p>
+
+        <label>Username</label>
+        <input type="text" id="loginUsername" placeholder="Masukkan nama kamu">
+
+        <label>Password</label>
+        <input type="password" id="loginPassword" placeholder="Masukkan angka 1-5">
+
+        <button class="btn" onclick="login()">Login</button>
+      </div>
+    </section>
+
+    <section class="page" id="homePage">
+      <div class="topbar">
+        <div class="brand-small"><strong>PlayJoy</strong><span>Rental PlayStation</span></div>
+        <div class="step">Step 1 / 5 <div class="hero-line"></div></div>
+      </div>
+
+      <div class="hero-banner">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+          <div class="ps-icons">
+            <span>◯</span><span>✕</span><span>△</span><span>□</span>
+          </div>
+          <div class="chip">🎮 RENTAL PLAYSTATION 🎮</div>
+          <div class="playjoy-logo">PlayJoy <span>Station</span></div>
+          <div class="hero-subtitle" style="border-radius:12px">MAIN SERU, HARGA BERSAHABAT</div>
+        </div>
+      </div>
+
+      <h2>Rental PS Pastel</h2>
+      <p class="desc">Pilih konsol favoritmu, tentukan tanggal dan jam bermain, pilih metode bayar, lalu dapatkan tiket rental.</p>
+
+      <div class="features">
+        <div class="feature"><div class="icon">⚡</div><strong>Cepat</strong><span>Proses mudah</span></div>
+        <div class="feature"><div class="icon">🛡️</div><strong>Aman</strong><span>Konsol terawat</span></div>
+        <div class="feature"><div class="icon">🎮</div><strong>Lengkap</strong><span>PS 2 sampai PS 5</span></div>
+      </div>
+
+      <button class="btn" onclick="showPage('psPage')">Mulai Rental</button>
+    </section>
+
+    <section class="page" id="psPage">
+      <div class="topbar">
+        <div class="brand-small"><strong>PlayJoy</strong><span>Pilih konsol favoritmu</span></div>
+        <div class="step">Step 2 / 5</div>
+      </div>
+
+      <h2>Pilih Konsol Favoritmu</h2>
+      <p class="desc">Setiap kartu sudah ada gambar PS, harga per jam, status, dan jumlah stik.</p>
+      <div class="ps-grid" id="psGrid"></div>
+    </section>
+
+    <section class="page" id="schedulePage">
+      <div class="topbar">
+        <div class="brand-small"><strong>PlayJoy</strong><span>Jadwal rental</span></div>
+        <div class="step">Step 3 / 5</div>
+      </div>
+
+      <h2>Pilih Tanggal & Jam</h2>
+      <p class="desc">Pilih data rental pada halaman ini.</p>
+
+      <div class="box">
+        <div class="selected-console">
+          <img id="selectedImg" src="img/ps2.jpeg" alt="PS pilihan">
+          <div>
+            <h3 id="selectedName">PS 2</h3>
+            <p id="selectedPrice">Rp 4.000 / jam</p>
+          </div>
+        </div>
+
+        <label>Nama Penyewa</label>
+        <input type="text" id="nama" placeholder="Contoh: Aly">
+
+        <label>Tanggal Rental</label>
+        <input type="date" id="tanggal">
+
+        <label>Pilih Jam Mulai</label>
+        <div class="time-grid" id="timeGrid"></div>
+
+        <label>Durasi Rental</label>
+        <select id="durasi" onchange="updateTotal()">
+          <option value="1">1 Jam</option>
+          <option value="2">2 Jam</option>
+          <option value="3">3 Jam</option>
+          <option value="4">4 Jam</option>
+          <option value="5">5 Jam</option>
+          <option value="6">6 Jam</option>
+        </select>
+
+        <button class="btn" onclick="goPayment()">Lanjut Pembayaran</button>
+        <button class="btn secondary" onclick="showPage('psPage')">Ganti PS</button>
+      </div>
+    </section>
+
+    <section class="page" id="paymentPage">
+      <div class="topbar">
+        <div class="brand-small"><strong>PlayJoy</strong><span>Konfirmasi pembayaran</span></div>
+        <div class="step">Step 4 / 5</div>
+      </div>
+
+      <h2>Ringkasan Rental</h2>
+      <p class="desc">Cek detail rental sebelum membuat tiket.</p>
+
+      <div class="summary-card">
+        <div class="summary-row"><strong>Nama</strong><span id="sumNama">-</span></div>
+        <div class="summary-row"><strong>Konsol</strong><span id="sumPs">-</span></div>
+        <div class="summary-row"><strong>Tanggal</strong><span id="sumTanggal">-</span></div>
+        <div class="summary-row"><strong>Jam</strong><span id="sumJam">-</span></div>
+        <div class="summary-row"><strong>Durasi</strong><span id="sumDurasi">-</span></div>
+        <div class="summary-row"><strong>Harga / Jam</strong><span id="sumHarga">-</span></div>
+        <div class="total"><span>Total</span><span id="sumTotal">Rp 0</span></div>
+      </div>
+
+      <div class="payment-box">
+        <h3>Metode Pembayaran</h3>
+        <button class="payment-option selected" onclick="choosePayment(this,'E-Wallet')">E-Wallet</button>
+        <button class="payment-option" onclick="choosePayment(this,'Transfer Bank')">Transfer Bank</button>
+        <button class="payment-option" onclick="choosePayment(this,'Kartu Kredit / Debit')">Kartu Kredit / Debit</button>
+      </div>
+
+      <div class="payment-detail" id="paymentDetail">
+        <strong>Detail Pembayaran</strong><br>
+        Metode: E-Wallet<br>
+        Nomor tujuan: 0812 3456 7890<br>
+        Bayar sesuai total yang tertera.
+      </div>
+
+      <button class="btn" onclick="createTicket()">Bayar Sekarang</button>
+      <button class="btn secondary" onclick="showPage('schedulePage')">Ubah Jadwal</button>
+    </section>
+
+    <section class="page" id="ticketPage">
+      <div class="topbar">
+        <div class="brand-small"><strong>PlayJoy</strong><span>Tiket rental</span></div>
+        <div class="step">Step 5 / 5</div>
+      </div>
+
+      <h2>Tiket Rental</h2>
+      <p class="desc">Tunjukkan tiket ini saat datang ke PlayJoy Station.</p>
+
+      <div class="ticket">
+        <div class="ticket-top">
+          <img id="ticketImg" src="img/ps2.jpeg" alt="Konsol">
+          <div>
+            <h3 id="ticketPs">PS 2</h3>
+            <p>Tunjukkan tiket ini ke kasir PlayJoy.</p>
+            <div class="ticket-code" id="ticketCode">BOOKING CODE: -</div>
+          </div>
+        </div>
+
+        <div id="qrcode"></div>
+        <div class="summary-row"><strong>Nama</strong><span id="ticketNama">-</span></div>
+        <div class="summary-row"><strong>Tanggal</strong><span id="ticketTanggal">-</span></div>
+        <div class="summary-row"><strong>Jam</strong><span id="ticketJam">-</span></div>
+        <div class="summary-row"><strong>Durasi</strong><span id="ticketDurasi">-</span></div>
+        <div class="summary-row"><strong>Pembayaran</strong><span id="ticketPay">-</span></div>
+        <div class="total"><span>Total</span><span id="ticketTotal">Rp 0</span></div>
+      </div>
+
+      <button class="btn" onclick="resetApp()">Rental Baru</button>
+    </section>
+
+    <nav class="bottom-nav" id="bottomNav">
+      <button class="nav-item active" onclick="showPage('homePage')">🏠<br>Home</button>
+      <button class="nav-item" onclick="showPage('psPage')">🎮<br>PS</button>
+      <button class="nav-item" onclick="showPage('schedulePage')">⏰<br>Jam</button>
+      <button class="nav-item" onclick="showPage('paymentPage')">💳<br>Bayar</button>
+      <button class="nav-item" onclick="showPage('ticketPage')">🎟️<br>Tiket</button>
+    </nav>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

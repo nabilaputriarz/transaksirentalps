@@ -1,0 +1,553 @@
+:root{
+  --pink:#fecde0;
+  --cream:#faefd9;
+  --blue:#dfebfd;
+  --soft-pink:#ffdef1;
+  --hot-pink:#ff5b9e;
+  --text:#25204f;
+  --muted:#80789f;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+  font-family:'Poppins',sans-serif;
+  background:var(--soft-pink);
+  color:var(--text);
+  min-height:100vh;
+}
+
+.app{
+  width:100%;
+  max-width:430px;
+  min-height:100vh;
+  margin:0 auto;
+  background:linear-gradient(180deg,#fff8fb,var(--blue));
+  position:relative;
+  overflow:hidden;
+  box-shadow:0 0 30px rgba(0,0,0,.12);
+}
+
+.page{
+  display:none;
+  min-height:100vh;
+  padding:18px 16px 86px;
+}
+
+.page.active{display:block}
+
+#bottomNav{
+  display:none;
+}
+
+.login-box{
+  min-height:90vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  text-align:center;
+  background:linear-gradient(135deg,var(--pink),var(--cream),var(--blue));
+  border-radius:28px;
+  padding:24px;
+  margin-top:20px;
+  box-shadow:0 20px 40px rgba(76,62,132,.16);
+  position:relative;
+  overflow:hidden;
+}
+
+.login-box .playjoy-logo{
+  margin-bottom:20px;
+}
+
+.login-box label{
+  text-align:left;
+}
+
+.topbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding-bottom:14px;
+  margin-bottom:14px;
+  border-bottom:1px solid #f1d9ec;
+}
+
+.brand-small strong{
+  display:block;
+  font-size:22px;
+  font-weight:900;
+  color:var(--hot-pink);
+}
+
+.brand-small span{
+  font-size:11px;
+  color:var(--muted);
+  font-weight:600;
+}
+
+.step{
+  font-size:12px;
+  font-weight:800;
+  color:var(--muted);
+}
+
+.hero-banner{
+  width:100%;
+  min-height:260px;
+  border-radius:28px;
+  overflow:hidden;
+  position:relative;
+  background:linear-gradient(135deg,var(--pink),var(--cream),var(--blue));
+  box-shadow:0 20px 40px rgba(76,62,132,.2);
+  padding:24px 18px;
+  margin-bottom:18px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+}
+
+.hero-banner::before{
+  content:"";
+  position:absolute;
+  width:180px;
+  height:180px;
+  background:rgba(255,255,255,.4);
+  border-radius:50%;
+  top:-40px;
+  left:-40px;
+  filter:blur(10px);
+}
+
+.hero-banner::after{
+  content:"";
+  position:absolute;
+  width:140px;
+  height:140px;
+  background:rgba(255,255,255,.3);
+  border-radius:50%;
+  bottom:-30px;
+  right:-30px;
+  filter:blur(10px);
+}
+
+.ps-icons{
+  position:absolute;
+  right:15px;
+  top:15px;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  opacity:.6;
+  font-size:18px;
+  color:white;
+}
+
+.ps-icons span{
+  display:block;
+  transform:rotate(15deg);
+}
+
+.hero-line{
+  position:absolute;
+  bottom:20px;
+  left:0;
+  width:100%;
+  height:4px;
+  background:linear-gradient(90deg,transparent,var(--hot-pink),#8dbdff,transparent);
+  animation:slide 3s linear infinite;
+}
+
+@keyframes slide{
+  0%{transform:translateX(-100%)}
+  100%{transform:translateX(100%)}
+}
+
+.hero-bg{
+  position:absolute;
+  inset:0;
+  opacity:.22;
+  background:
+    radial-gradient(circle at 15% 25%,#fff 0 3px,transparent 4px),
+    radial-gradient(circle at 80% 18%,#fff 0 3px,transparent 4px),
+    radial-gradient(circle at 88% 72%,#fff 0 3px,transparent 4px),
+    linear-gradient(135deg,transparent 0 45%,rgba(255,255,255,.7) 46% 47%,transparent 48%);
+}
+
+.hero-content{position:relative;z-index:1;width:100%}
+
+.chip{
+  display:inline-block;
+  background:white;
+  padding:8px 20px;
+  border-radius:999px;
+  font-weight:900;
+  color:#5146b5;
+  box-shadow:0 0 10px rgba(255,255,255,.8),0 7px 16px rgba(0,0,0,.12);
+  margin-bottom:16px;
+  font-size:13px;
+}
+
+.playjoy-logo{
+  font-family:'Luckiest Guy','Fredoka',sans-serif;
+  font-size:50px;
+  font-weight:700;
+  letter-spacing:2px;
+  line-height:.9;
+  color:#0b0a2a;
+  -webkit-text-stroke:1px white;
+  text-shadow:
+    0 0 10px rgba(255,255,255,.6),
+    4px 4px 0 var(--pink),
+    8px 8px 0 var(--blue);
+}
+
+.playjoy-logo span{
+  display:block;
+  font-size:46px;
+  color:var(--hot-pink);
+  transform:rotate(-3deg);
+  -webkit-text-stroke:1px white;
+  text-shadow:
+    0 0 8px rgba(255,255,255,.6),
+    4px 4px 0 var(--cream),
+    8px 8px 0 var(--blue);
+}
+
+.hero-subtitle{
+  display:inline-block;
+  margin-top:18px;
+  padding:6px 0;
+  background:linear-gradient(90deg,var(--hot-pink),#8dbdff);
+  color:white;
+  font-weight:900;
+  font-size:13px;
+  letter-spacing:.5px;
+  border-radius:0;
+  box-shadow:none;
+  background-clip:text;
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+h2{font-size:23px;margin:8px 0 5px;font-weight:900}
+
+.desc{
+  color:var(--muted);
+  font-size:13px;
+  margin-bottom:14px;
+  line-height:1.55;
+}
+
+.features{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+  margin:16px 0;
+}
+
+.feature,.box,.card,.ticket,.summary-card,.payment-box,.payment-detail{
+  background:white;
+  border-radius:22px;
+  box-shadow:0 10px 24px rgba(80,54,120,.08);
+  border:1px solid rgba(205,180,219,.38);
+}
+
+.feature{min-height:105px;padding:12px 8px;text-align:center}
+
+.feature .icon{
+  width:40px;
+  height:40px;
+  margin:0 auto 8px;
+  border-radius:14px;
+  display:grid;
+  place-items:center;
+  background:var(--soft-pink);
+  font-size:19px;
+}
+
+.feature strong{display:block;font-size:12px;margin-bottom:3px}
+
+.feature span{
+  font-size:10px;
+  color:var(--muted);
+  line-height:1.3;
+  display:block;
+}
+
+.btn{
+  width:100%;
+  height:48px;
+  border:none;
+  border-radius:999px;
+  background:linear-gradient(90deg,var(--hot-pink),#8dbdff);
+  color:white;
+  font-weight:900;
+  font-size:14px;
+  cursor:pointer;
+  box-shadow:0 9px 20px rgba(80,54,120,.16);
+  margin-top:10px;
+}
+
+.btn.secondary{
+  background:white;
+  color:var(--hot-pink);
+  border:2px solid var(--pink);
+  box-shadow:none;
+}
+
+.ps-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+
+.card{
+  padding:10px;
+  min-height:272px;
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+}
+
+.badge{
+  align-self:center;
+  padding:6px 22px;
+  border-radius:999px;
+  color:white;
+  font-size:13px;
+  font-weight:900;
+  background:linear-gradient(90deg,#b774ee,#8dbdff);
+  margin-bottom:8px;
+}
+
+.card:nth-child(even) .badge{
+  background:linear-gradient(90deg,var(--hot-pink),#8dbdff);
+}
+
+.console-img{
+  height:122px;
+  border-radius:18px;
+  display:grid;
+  place-items:center;
+  background:linear-gradient(135deg,var(--pink),var(--blue));
+  margin-bottom:10px;
+}
+
+.console-img img{
+  width:95%;
+  height:112px;
+  object-fit:contain;
+  filter:drop-shadow(0 10px 10px rgba(0,0,0,.16));
+}
+
+.info{
+  font-size:11px;
+  line-height:1.75;
+  flex:1;
+  color:#5e5878;
+}
+
+.available{color:#0e9f58;font-weight:900}
+
+.box{padding:16px}
+
+.selected-console{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:12px;
+  border-radius:20px;
+  background:#fff7fb;
+  border:1px solid #f1d9ec;
+  margin-bottom:14px;
+}
+
+.selected-console img{
+  width:84px;
+  height:72px;
+  object-fit:contain;
+  border-radius:16px;
+  background:linear-gradient(135deg,var(--pink),var(--blue));
+  padding:8px;
+}
+
+.selected-console h3{font-size:18px;margin-bottom:4px}
+.selected-console p{font-size:12px;color:var(--muted)}
+
+label{
+  display:block;
+  font-size:13px;
+  margin:12px 0 6px;
+  font-weight:800;
+}
+
+input,select{
+  width:100%;
+  height:47px;
+  border-radius:15px;
+  border:2px solid #ecd4f0;
+  background:#fff;
+  padding:0 13px;
+  font-family:'Poppins',sans-serif;
+  font-size:14px;
+  outline:none;
+}
+
+input:focus,select:focus{border-color:#a2d2ff}
+
+.time-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:9px;
+  margin-top:8px;
+}
+
+.time-btn{
+  height:40px;
+  border-radius:13px;
+  border:1px solid #edd6e9;
+  background:white;
+  font-family:'Poppins',sans-serif;
+  font-weight:800;
+  color:#695f88;
+  cursor:pointer;
+}
+
+.time-btn.selected{
+  background:var(--hot-pink);
+  color:white;
+  border-color:var(--hot-pink);
+}
+
+.summary-card{
+  padding:16px;
+  margin-bottom:14px;
+}
+
+.summary-row{
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  padding:9px 0;
+  border-bottom:1px dashed #e8dbe8;
+  font-size:13px;
+}
+
+.summary-row span:last-child{
+  text-align:right;
+  font-weight:900;
+}
+
+.total{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-top:14px;
+  padding:15px;
+  border-radius:18px;
+  font-size:20px;
+  font-weight:900;
+  background:linear-gradient(90deg,var(--pink),var(--blue));
+}
+
+.payment-box{
+  padding:14px;
+  margin-top:14px;
+}
+
+.payment-option{
+  width:100%;
+  height:46px;
+  border-radius:15px;
+  border:1px solid #eadbea;
+  background:#fff;
+  margin-top:9px;
+  font-weight:900;
+  color:#705f80;
+  cursor:pointer;
+}
+
+.payment-option.selected{
+  background:var(--pink);
+  border-color:#ffadc9;
+  color:#c94870;
+}
+
+.payment-detail{
+  padding:14px;
+  margin-top:12px;
+  font-size:13px;
+  color:#6d6078;
+  line-height:1.7;
+  background:#fffdfd;
+}
+
+.ticket{
+  padding:16px;
+  border:2px dashed #e9bfd4;
+  margin-top:14px;
+}
+
+.ticket-top{
+  display:flex;
+  gap:12px;
+  align-items:center;
+  margin-bottom:14px;
+}
+
+.ticket-top img{
+  width:82px;
+  height:72px;
+  object-fit:contain;
+  border-radius:16px;
+  background:var(--soft-pink);
+  padding:8px;
+}
+
+.ticket-code{
+  color:#c94870;
+  font-weight:900;
+  font-size:12px;
+  margin-top:3px;
+}
+
+#qrcode{
+  display:flex;
+  justify-content:center;
+  margin:16px auto;
+  padding:12px;
+  background:white;
+  width:max-content;
+  border-radius:16px;
+  box-shadow:0 6px 14px rgba(0,0,0,.1);
+}
+
+.bottom-nav{
+  position:fixed;
+  left:50%;
+  bottom:0;
+  transform:translateX(-50%);
+  width:100%;
+  max-width:430px;
+  height:64px;
+  background:rgba(255,255,255,.96);
+  border-top:1px solid #f0d3eb;
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  z-index:20;
+}
+
+.nav-item{
+  border:none;
+  background:transparent;
+  font-family:'Poppins',sans-serif;
+  font-size:10px;
+  font-weight:900;
+  color:#918bb0;
+  cursor:pointer;
+}
+
+.nav-item.active{
+  color:var(--hot-pink);
+}
